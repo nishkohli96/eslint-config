@@ -56,11 +56,7 @@ const config: Config = {
           lastVersion: 'current',
           versions: {
             current: {
-              label: 'v6',
-            },
-            '5.0': {
               label: 'v5',
-              path: 'v5',
             },
             '4.0': {
               label: 'v4',
@@ -70,13 +66,13 @@ const config: Config = {
               label: 'v3',
               path: 'v3',
             },
-            '2.1': {
-              label: 'v2.1',
-              path: 'v2.1',
-            },
             '2.0': {
-              label: 'v2.0',
-              path: 'v2.0',
+              label: 'v2',
+              path: 'v2',
+            },
+            '1.0': {
+              label: 'v1',
+              path: 'v1',
             },
             /* Deprecated @nish1896/eslint-config package */
             legacy: {

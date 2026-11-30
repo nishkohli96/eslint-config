@@ -9,25 +9,22 @@ title: Installation
 
 Depending on the ESLint version used in your project, you can choose:
 
-- [@nish1896/eslint-config](https://www.npmjs.com/package/@nish1896/eslint-config) for ESLint v8
 - [@nish1896/eslint-flat-config](https://www.npmjs.com/package/@nish1896/eslint-flat-config) for ESLint v9
+- [@nish1896/eslint-config](https://www.npmjs.com/package/@nish1896/eslint-config) for ESLint v8
 
-However, since ESLint v8 and below are now deprecated, upgrading to v9 is recommended for ongoing support and improvements.
+However, since **ESLint v8 and below are now deprecated**, upgrading to v9 is recommended for ongoing support and improvements.
 
 :::note
+In case you are upgrading to eslint **v9** , please check the [eslint 8 to 9 migration guide](./migration/eslint-8_to_9.md).
 
-In case you are upgrading to eslint **v9 or above** , please check the [migration guide](./migration/eslint-8_to_9.md).
-
-If you are using eslint v8 and are migrating from `v2`, please check [this guide](./migration/eslint-config/v2_to_v3.md).
+📘 This version of the documentation focuses on the installation and usage of `@nish1896/eslint-flat-config`. For information on `@nish1896/eslint-config`, please refer to the [legacy docs](/legacy/introduction).
 :::
 
 You'll first need to install [ESLint](https://eslint.org/). If you project is a monorepo, consider creating a separate eslint-config for each package.
 
 Please do refer the official docs to [install eslint](https://eslint.org/docs/latest/use/getting-started) if needed.
 
-### Eslint 9 and above
-
-```babash
+```bash
 npm i eslint --save-dev
 ```
 ```bash
@@ -37,42 +34,16 @@ yarn add -D eslint
 pnpm add -D eslint
 ```
 
-Next, install `@nish1896/eslint-flat-config`.
+Next, install `@nish1896/eslint-flat-config` **version-3**.
 
 ```bash
-npm install @nish1896/eslint-flat-config  --save-dev
+npm install @nish1896/eslint-flat-config@latest-v3 --save-dev
 ```
 ```bash
-yarn add -D @nish1896/eslint-flat-config
+yarn add -D @nish1896/eslint-flat-config@latest-v3
 ```
 ```bash
-pnpm add -D @nish1896/eslint-flat-config
-```
-
-### Eslint 8
-
-We will be installing **v8.57.1** which was the last major version prior to the release of version 9.
-
-```bash
-npm i eslint@8.57.1 --save-dev
-```
-```bash
-yarn add -D eslint@8.57.1
-```
-```bash
-pnpm add -D eslint@8.57.1
-```
-
-Next, install `@nish1896/eslint-config`.
-
-```bash
-npm install @nish1896/eslint-config  --save-dev
-```
-```bash
-yarn add -D @nish1896/eslint-config
-```
-```bash
-pnpm add -D @nish1896/eslint-config
+pnpm add -D @nish1896/eslint-flat-config@latest-v3
 ```
 
 ### Setup
@@ -108,10 +79,6 @@ pnpm eslint yourfile.tsx
 
 This config extends the following plugins - 
 - [@stylistic/eslint-plugin](https://www.npmjs.com/package/@stylistic/eslint-plugin)
-  - [@stylistic/eslint-plugin-js](https://www.npmjs.com/package/@stylistic/eslint-plugin-js)
-  - [@stylistic/eslint-plugin-ts](https://www.npmjs.com/package/@stylistic/eslint-plugin-ts)
-  - [@stylistic/eslint-plugin-jsx](https://www.npmjs.com/package/@stylistic/eslint-plugin-jsx)
-  - [@stylistic/eslint-plugin-plus](https://www.npmjs.com/package/@stylistic/eslint-plugin-plus)
 - [eslint-plugin-react](https://www.npmjs.com/package/eslint-plugin-react)
 - [eslint-plugin-react-hooks](https://www.npmjs.com/package/eslint-plugin-react-hooks)
 - [eslint-plugin-jsx-a11y](https://www.npmjs.com/package/eslint-plugin-jsx-a11y) 

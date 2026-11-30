@@ -43,6 +43,7 @@ const nextConfig = [
       '@stylistic': stylistic,
     },
     rules: {
+      '@stylistic/jsx-child-element-spacing': 'warn',
       '@stylistic/jsx-closing-bracket-location': 'warn',
       '@stylistic/jsx-curly-newline': ['warn', 'consistent'],
       '@stylistic/jsx-curly-spacing': 'warn',

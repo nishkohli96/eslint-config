@@ -1,12 +1,14 @@
 ---
-sidebar_position: 2
-sidebar_label: Eslint 9
+sidebar_position: 1
+sidebar_label: Eslint v9
 description: Usage of @nish1896/eslint-flat-config with eslint version 9 for node, react and next.js applications.
-title: Usage with Eslint 9
+title: Usage with Eslint version 9
 ---
 
-:::note
-If you are upgrading from **version 1** of this package, please refer the [migration guide](../migration/eslint-flat-config/v1_to_v2.md).
+:::warning Deprecated
+This version of the docs is for **ESLint v9** and is deprecated. The latest `@nish1896/eslint-flat-config` requires ESLint **v10**.
+
+To move to ESLint 10, follow the [v3 to v4 migration guide](/migration/eslint-flat-config/v3_to_v4).
 :::
 
 If you have specified `"type": "module"` in the `package.json` of your application, create a `eslint.config.js` file, else use `eslint.config.mjs` file. 
@@ -17,7 +19,7 @@ touch eslint.config.mjs
 
 ## Node.js
 
-The `js` import extends rules from the [typescript-eslint](https://www.npmjs.com/package/typescript-eslint) package. 
+The `js` import extends the recommended rules of [ESLint](https://eslint.org/docs/latest/rules/) and adds [stylistic](https://eslint.style/packages/js) rules. Use the `ts` import for TypeScript.
 
 ```js title="eslint.config.mjs"
 import jsConfig from '@nish1896/eslint-flat-config/js';
@@ -112,28 +114,52 @@ const eslintConfig = [
 export default eslintConfig;
 ```
 
-<h4>With Typescript</h4>
+### With Typescript
+
+<h4>Version 16</h4>
 
 ```js title="eslint.config.mjs"
-import { dirname } from 'path';
-import { fileURLToPath } from 'url';
+import { defineConfig, globalIgnores } from 'eslint/config';
+import nextVitals from 'eslint-config-next/core-web-vitals';
+import nextTs from 'eslint-config-next/typescript';
+import jsConfig from '@nish1896/eslint-flat-config/js';
+import nextConfig from '@nish1896/eslint-flat-config/next';
+import nextTsConfig from '@nish1896/eslint-flat-config/next-ts';
+
+const eslintConfig = defineConfig([
+  ...nextVitals,
+  ...nextTs,
+  ...jsConfig,
+  ...nextConfig,
+  ...nextTsConfig,
+  globalIgnores([
+    '.next/**',
+    'out/**',
+    'build/**',
+    'next-env.d.ts'
+  ])
+]);
+
+export default eslintConfig;
+```
+
+<h4>Version 15</h4>
+
+```js title="eslint.config.mjs"
 import { FlatCompat } from '@eslint/eslintrc';
 import jsConfig from '@nish1896/eslint-flat-config/js';
 import nextConfig from '@nish1896/eslint-flat-config/next';
 import nextTsConfig from '@nish1896/eslint-flat-config/next-ts';
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = dirname(__filename);
-
 const compat = new FlatCompat({
-  baseDirectory: __dirname,
+  baseDirectory: import.meta.dirname,
 });
 
 const eslintConfig = [
+  ...compat.extends('next/core-web-vitals', 'next/typescript'),
   ...jsConfig,
   ...nextConfig,
   ...nextTsConfig,
-  ...compat.extends('next/core-web-vitals', 'next/typescript'),
   {
     rules: {
     }

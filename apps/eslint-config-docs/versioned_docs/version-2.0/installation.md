@@ -1,16 +1,24 @@
 ---
 sidebar_position: 3
 sidebar_label: Installation
-description: How to install this package using npm or yarn?
+description: How to install this package using npm, yarn or pnpm?
 title: Installation
 ---
 
 # Installation
 
+Depending on the ESLint version used in your project, you can choose:
+
+- [@nish1896/eslint-config](https://www.npmjs.com/package/@nish1896/eslint-config) for ESLint v8
+- [@nish1896/eslint-flat-config](https://www.npmjs.com/package/@nish1896/eslint-flat-config) for ESLint v9
+
+However, since ESLint v8 and below are now deprecated, upgrading to v9 is recommended for ongoing support and improvements.
+
 :::note
+
 In case you are upgrading to eslint **v9 or above** , please check the [migration guide](./migration/eslint-8_to_9.md).
 
-If you are using eslint v8 and are migrating from `v1.0.x`, please check [this guide](./migration/v1_to_v2.md).
+If you are using eslint v8 and are migrating from `v2`, please check [this guide](./migration/eslint-config/v2_to_v3.md).
 :::
 
 You'll first need to install [ESLint](https://eslint.org/). If you project is a monorepo, consider creating a separate eslint-config for each package.
@@ -19,7 +27,7 @@ Please do refer the official docs to [install eslint](https://eslint.org/docs/la
 
 ### Eslint 9 and above
 
-```bash
+```babash
 npm i eslint --save-dev
 ```
 ```bash
@@ -67,11 +75,24 @@ yarn add -D @nish1896/eslint-config
 pnpm add -D @nish1896/eslint-config
 ```
 
-Add *"lint"* command to your `package.json` file.
+### Setup
+
+Paste the following scripts in your `package.json` file
+
+```bash
+"lint": "eslint",
+"lint:fix": "eslint --fix"
+```
+
+The first script will check for lint warnings in your code while the second script will format code as per the rules specified in the eslint configuration of your application. The remaining warnings or errors need to be manually fixed by the developer.
+
+:::tip
+You can also add *"lint"* command to your `package.json` file through command line.
 
 ```bash
 npm pkg set scripts.lint="eslint --fix ."
 ```
+:::
 
 After that, you can run ESLint on any file or directory like this:
 
@@ -85,21 +106,13 @@ yarn eslint yourfile.jsx
 pnpm eslint yourfile.tsx
 ```
 
-:::info
 This config extends the following plugins - 
-- [eslint-plugin-react](https://www.npmjs.com/package/eslint-plugin-react) - 7.37.4
-- [eslint-plugin-react-hooks](https://www.npmjs.com/package/eslint-plugin-react-hooks) - 5.2.0
-- [eslint-plugin-jsx-a11y](https://www.npmjs.com/package/eslint-plugin-jsx-a11y) - 6.10.2
-- [@stylistic/eslint-plugin](https://www.npmjs.com/package/@stylistic/eslint-plugin) - 2.13.0
-- [typescript-eslint](https://www.npmjs.com/package/typescript-eslint) - 8.26.1
-:::
-
-**You may also choose to install other eslint plugins or configurations depending upon your application needs.** 
-
-- [eslint-config-airbnb](https://www.npmjs.com/package/eslint-config-airbnb)
-- [eslint-plugin-import](https://www.npmjs.com/package/eslint-plugin-import)
-- [eslint-plugin-jest](https://www.npmjs.com/package/eslint-plugin-jest)
-- [eslint-plugin-json](https://www.npmjs.com/package/eslint-plugin-json)
-- [eslint-plugin-jsonc](https://www.npmjs.com/package/eslint-plugin-jsonc)
-- [eslint-plugin-node](https://www.npmjs.com/package/eslint-plugin-node)
-- [eslint-plugin-promise](https://www.npmjs.com/package/eslint-plugin-promise)
+- [@stylistic/eslint-plugin](https://www.npmjs.com/package/@stylistic/eslint-plugin)
+  - [@stylistic/eslint-plugin-js](https://www.npmjs.com/package/@stylistic/eslint-plugin-js)
+  - [@stylistic/eslint-plugin-ts](https://www.npmjs.com/package/@stylistic/eslint-plugin-ts)
+  - [@stylistic/eslint-plugin-jsx](https://www.npmjs.com/package/@stylistic/eslint-plugin-jsx)
+  - [@stylistic/eslint-plugin-plus](https://www.npmjs.com/package/@stylistic/eslint-plugin-plus)
+- [eslint-plugin-react](https://www.npmjs.com/package/eslint-plugin-react)
+- [eslint-plugin-react-hooks](https://www.npmjs.com/package/eslint-plugin-react-hooks)
+- [eslint-plugin-jsx-a11y](https://www.npmjs.com/package/eslint-plugin-jsx-a11y) 
+- [typescript-eslint](https://www.npmjs.com/package/typescript-eslint)

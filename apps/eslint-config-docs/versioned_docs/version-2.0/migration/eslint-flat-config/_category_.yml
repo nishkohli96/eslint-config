@@ -1,5 +1,5 @@
-position: 7
-label: Migration Guide
+position: 1
+label: 📦 eslint-flat-config
 collapsible: true
 collapsed: true
 customProps:
