@@ -18,7 +18,7 @@ title: Introduction
 **A set of developer-friendly [eslint](https://eslint.org/), [stylistic](https://eslint.style/), [typescript](https://www.typescriptlang.org/) and [accessibility](https://developer.mozilla.org/en-US/docs/Learn/Accessibility/What_is_accessibility) configuration rules to help you and fellow developers follow the industry-recommended coding practices for easier readability, maintenance and productivity !**
 
 :::warning Deprecated
-This package supports ESLint `8.57.1` or below and is deprecated. For newer ESLint versions use [@nish1896/eslint-flat-config](/introduction), and follow the [ESLint 8 to 9 migration guide](/migration/eslint-8_to_9) to switch.
+This package supports ESLint `8.57.1` or below and is deprecated. For newer ESLint versions use [@nish1896/eslint-flat-config](/introduction), and follow the [ESLint 8 to 9 migration guide](/v1/migration/eslint-8_to_9) to switch.
 :::
 
 If you found this config useful, please don't forget to star the repository. It would make my day if you consider [buying me a coffee](https://www.buymeacoffee.com/nish1896)

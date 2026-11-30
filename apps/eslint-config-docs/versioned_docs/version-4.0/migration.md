@@ -1,10 +1,11 @@
 ---
-sidebar_position: 0
-sidebar_label: v3 to v4
-description: Migration guide from v3 to v4 for @nish1896/eslint-flat-config, which supports ESLint v10 and above.
+sidebar_position: 6
+sidebar_label: Migration
+description: Migration guide from v3 to v4 for @nish1896/eslint-flat-config.
+title: Migration
 ---
 
-# Migration from v3 to v4
+# Migration Guide
 
 Version **4** of `@nish1896/eslint-flat-config` is built for **ESLint v10**. It is a breaking release, because ESLint 9 and below are no longer supported.
 
@@ -36,13 +37,13 @@ Use Node.js `^20.19.0`, `^22.13.0` or `>=24`. These are the versions ESLint 10 i
 
 ```bash
 # npm
-npm install eslint@latest @nish1896/eslint-flat-config@latest --save-dev
+npm install eslint@latest @nish1896/eslint-flat-config@4 --save-dev
 
 # yarn
-yarn add -D eslint@latest @nish1896/eslint-flat-config@latest @eslint/js@latest
+yarn add -D eslint@latest @nish1896/eslint-flat-config@4 @eslint/js@latest
 
 # pnpm
-pnpm add -D eslint@latest @nish1896/eslint-flat-config@latest
+pnpm add -D eslint@latest @nish1896/eslint-flat-config@4
 ```
 
 `@eslint/js` is a peer dependency. npm and pnpm install it automatically, with Yarn 1 you need to add it yourself.

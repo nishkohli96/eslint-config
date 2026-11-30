@@ -16,13 +16,13 @@ You'll first need to install [ESLint](https://eslint.org/). If you project is a 
 Please do refer the official docs to [install eslint](https://eslint.org/docs/latest/use/getting-started) if needed.
 
 ```bash
-npm i eslint --save-dev
+npm i eslint@9 --save-dev
 ```
 ```bash
-yarn add -D eslint
+yarn add -D eslint@9
 ```
 ```bash
-pnpm add -D eslint
+pnpm add -D eslint@9
 ```
 
 Next, install `@nish1896/eslint-flat-config`.

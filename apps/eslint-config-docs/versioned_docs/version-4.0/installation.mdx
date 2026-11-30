@@ -10,17 +10,6 @@ import TabItem from '@theme/TabItem';
 
 # Installation
 
-Depending on the ESLint version used in your project, you can choose:
-
-- [@nish1896/eslint-flat-config](https://www.npmjs.com/package/@nish1896/eslint-flat-config) for ESLint `v10`
-- [@nish1896/eslint-flat-config](https://www.npmjs.com/package/@nish1896/eslint-flat-config) `v3` for ESLint `v9`
-
-However, since ESLint `v9` is **deprecated**, upgrading to `v10` is recommended for ongoing support and improvements.
-
-:::note
-In case you are upgrading from eslint `v9` to `v10`, please check the [migration guide](./migration/eslint-flat-config/v3_to_v4).
-:::
-
 You need to install [ESLint](https://eslint.org/) and `@nish1896/eslint-flat-config`.
 If you project is a monorepo, consider creating a separate eslint-config for each package.
 
@@ -29,17 +18,17 @@ Please do refer the official docs to [install eslint](https://eslint.org/docs/la
 <Tabs groupId="package-manager">
   <TabItem value="npm" label="npm">
     ```bash
-    npm i eslint @nish1896/eslint-flat-config --save-dev
+    npm i eslint @nish1896/eslint-flat-config@4 --save-dev
     ```
   </TabItem>
   <TabItem value="pnpm" label="pnpm">
     ```bash
-    pnpm add -D eslint @nish1896/eslint-flat-config
+    pnpm add -D eslint @nish1896/eslint-flat-config@4
     ```
   </TabItem>
   <TabItem value="yarn" label="yarn">
     ```bash
-    yarn add -D eslint @nish1896/eslint-flat-config
+    yarn add -D eslint @nish1896/eslint-flat-config@4
     ```
   </TabItem>
 </Tabs>
@@ -51,8 +40,6 @@ with Yarn 1, add it yourself. If you use the `ts` or `next-ts` modules,
 install `typescript` `>=4.8.4 <6.1.0`, because `typescript-eslint` does not
 support TypeScript 7 yet.
 :::
-
-### Setup
 
 Paste the following scripts in your `package.json` file
 

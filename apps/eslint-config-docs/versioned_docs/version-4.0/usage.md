@@ -1,14 +1,28 @@
 ---
-sidebar_position: 1
-sidebar_label: Eslint v10
-description: Usage of @nish1896/eslint-flat-config with eslint version 10 for node, react and next.js applications.
-title: Usage with Eslint version 10
+sidebar_position: 4
+sidebar_label: Usage
+description: How to set up @nish1896/eslint-flat-config for Node.js, React, Vite and Next.js apps with ESLint 10, modify rules and fix duplicate plugin errors.
+title: Usage
 ---
 
-The latest version of this package requires ESLint **v10**. For ESLint 9, use `@nish1896/eslint-flat-config@3`. The `ts` and `next-ts` modules use `typescript-eslint`, which supports `typescript` **below 6.1** only, so pin it to `~6.0` if your starter ships TypeScript 7.
+# Usage
+
+This guide explains how to use the package with ESLint version 10. It provides module imports tailored for [Node.js](https://nodejs.org/en), [React](https://react.dev/), [Vite](https://vite.dev/) or [Next.js](https://nextjs.org/) applications, ensuring compatibility and streamlined integration for diverse project environments.
+
+This package has been modularized into the following independent components, enabling developers to apply rules specific to their framework and whether their project uses **TypeScript**:
+
+- `js`: [Eslint](https://eslint.org/docs/latest/rules/) and [stylistic](https://eslint.style/packages/js) rules for javascript
+- `ts`: TypeScript-specific rules, including [stylistic](https://eslint.style/packages/ts) and [typescript-eslint](https://typescript-eslint.io/rules/)
+- `jsx`: Rules for [React](https://github.com/jsx-eslint/eslint-plugin-react/tree/master/docs/rules), [React Hooks](https://www.npmjs.com/package/eslint-plugin-react-hooks), [JSX A11y](https://github.com/jsx-eslint/eslint-plugin-jsx-a11y/tree/main?tab=readme-ov-file#supported-rules), and [stylistic JSX](https://eslint.style/packages/jsx)
+- `next`:  Includes additional JSX rules along with the ones from `eslint-plugin-next` package 
+- `next-ts`: [Typescript-eslint](https://typescript-eslint.io/rules/) and [Stylistic-ts](https://eslint.style/packages/ts) rules tailored for [Next.js](https://nextjs.org/) apps.
+
+Example applications that utilize the `eslint-flat-config` can be viewed [here](https://github.com/nishkohli96/eslint-config/tree/main/examples/eslint-v10).
+
+Version **4** of this package requires ESLint **v10**. For ESLint 9, see the [v3 docs](/v3/usage). The `ts` and `next-ts` modules use `typescript-eslint`, which supports `typescript` **below 6.1** only, so pin it to `~6.0` if your starter ships TypeScript 7.
 
 :::note
-If you are upgrading from **version 3** of this package, please refer the [migration guide](../migration/eslint-flat-config/v3_to_v4.md).
+If you are upgrading from **version 3** of this package, please refer the [migration guide](./migration.md).
 :::
 
 If you have specified `"type": "module"` in the `package.json` of your application, create a `eslint.config.js` file, else use `eslint.config.mjs` file. 
@@ -148,3 +162,58 @@ For ESLint 10, the error _**"Cannot redefine plugin @typescript-eslint"**_ or an
 - Configure or turn off any rule in the `rules` key of eslint config.
 
 This approach ensures no duplication while retaining flexibility for rule customization.
+
+## Modify Rules
+
+To add a new rule, turn off or modify the existing list of rules, append the `rules` in your _eslint configuration file_.
+
+```js
+{
+  rules: {
+    "<new-rule>": "error",
+    "no-unused-vars": "off",
+    "id-length": ["warn", { min: 3, max: 20 }]
+  }
+}
+```
+
+To disable one or more rules throughout the file, add this at the top of your file.
+
+```
+/* eslint-disable  @typescript-eslint/no-unused-vars, @typescript-eslint/no-explicit-any */
+```
+
+To disable one or more rules in the next line,
+
+```
+// eslint-disable-next-line <rule1>, <rule2>
+```
+
+or
+
+```
+/* eslint-disable-next-line <rule1>, <rule2> */
+```
+
+:::warning
+The syntax below won't work, ESLint ignores `/** */` (JSDoc) comments
+
+```
+/** eslint-disable-next-line  @typescript-eslint/no-unused-vars */
+```
+
+:::
+
+To run linting on your codebase,
+
+```bash
+npm run lint
+```
+```bash
+yarn lint
+```
+```bash
+pnpm lint
+```
+
+For formatting non-js like `.css`, `.html` files you can use prettier alongside eslint. Prettier configuration, `.prettierignore` and usage of eslint with prettier in `pre-commit` hook can be referenced from my [react-node-ts-monorepo](https://github.com/nishkohli96/react-node-ts-monorepo/blob/main/package.json).

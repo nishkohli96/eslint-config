@@ -6,9 +6,9 @@ title: Introduction
 ---
 
 :::warning Deprecated
-This version of the docs is for **ESLint v9** and is deprecated. The latest `@nish1896/eslint-flat-config` requires ESLint **v10**.
+ESLint `v9` has been **deprecated**. The latest `@nish1896/eslint-flat-config` requires ESLint **v10**.
 
-To move to ESLint 10, follow the [v3 to v4 migration guide](/migration/eslint-flat-config/v3_to_v4).
+To move to ESLint 10, follow the [v3 to v4 migration guide](/v4/migration).
 :::
 
 # nish1896-eslint-config
