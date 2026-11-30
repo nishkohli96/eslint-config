@@ -29,6 +29,7 @@ const jsConfig = [
       '@stylistic/block-spacing': 'warn',
       '@stylistic/brace-style': 'warn',
       '@stylistic/comma-spacing': 'warn',
+      '@stylistic/computed-property-spacing': 'warn',
       '@stylistic/curly-newline': ['warn', { consistent: true }],
       '@stylistic/dot-location': ['warn', 'property'],
       '@stylistic/eol-last': 'warn',
@@ -48,6 +49,7 @@ const jsConfig = [
       '@stylistic/indent-binary-ops': ['warn', 2],
       '@stylistic/key-spacing': 'warn',
       '@stylistic/linebreak-style': 'warn',
+      '@stylistic/list-style': 'warn',
       '@stylistic/max-len': [
         'warn',
         {
@@ -76,16 +78,27 @@ const jsConfig = [
       '@stylistic/no-whitespace-before-property': 'warn',
       '@stylistic/nonblock-statement-body-position': 'warn',
       '@stylistic/operator-linebreak': ['warn', 'before'],
+      '@stylistic/padded-blocks': ['warn', 'never'],
       '@stylistic/quotes': ['warn', 'single'],
       '@stylistic/rest-spread-spacing': 'warn',
       '@stylistic/semi': 'warn',
       '@stylistic/semi-spacing': 'warn',
+      '@stylistic/semi-style': 'warn',
       '@stylistic/space-before-blocks': [
         'warn',
         {
           functions: 'always',
           classes: 'always',
           keywords: 'always'
+        }
+      ],
+      '@stylistic/space-before-function-paren': [
+        'warn',
+        {
+          anonymous: 'always',
+          named: 'never',
+          asyncArrow: 'always',
+          catch: 'never'
         }
       ],
       '@stylistic/space-infix-ops': 'warn',
@@ -99,6 +112,7 @@ const jsConfig = [
       '@stylistic/spaced-comment': 'warn',
       '@stylistic/switch-colon-spacing': 'warn',
       '@stylistic/template-curly-spacing': 'warn',
+      '@stylistic/template-tag-spacing': 'warn',
       '@stylistic/wrap-iife': ['warn', 'inside'],
       '@stylistic/wrap-regex': 'warn',
       'array-callback-return': 'warn',

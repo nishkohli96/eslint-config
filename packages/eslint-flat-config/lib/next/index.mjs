@@ -45,6 +45,10 @@ const nextConfig = [
     rules: {
       '@stylistic/jsx-child-element-spacing': 'warn',
       '@stylistic/jsx-closing-bracket-location': 'warn',
+      '@stylistic/jsx-curly-brace-presence': ['warn', {
+        props: 'never',
+        children: 'never'
+      }],
       '@stylistic/jsx-curly-newline': ['warn', 'consistent'],
       '@stylistic/jsx-curly-spacing': 'warn',
       '@stylistic/jsx-equals-spacing': 'warn',
