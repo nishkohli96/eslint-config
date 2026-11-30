@@ -70,6 +70,8 @@ const jsxConfig = [
       '@stylistic/jsx-pascal-case': 'warn',
       '@stylistic/jsx-quotes': ['warn', 'prefer-double'],
       '@stylistic/jsx-self-closing-comp': 'warn',
+      '@stylistic/jsx-shorthand-boolean': 'warn',
+      '@stylistic/jsx-shorthand-fragment': 'warn',
       '@stylistic/jsx-wrap-multilines': [
         'warn',
         {
