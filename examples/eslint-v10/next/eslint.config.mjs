@@ -11,6 +11,16 @@ const eslintConfig = defineConfig([
   ...jsConfig,
   ...nextConfig,
   ...nextTsConfig,
+	{
+		files: ['**/*.{jsx,tsx}'],
+		rules: {
+      '@stylistic/jsx-first-prop-new-line': ['warn', 'multiline-multiprop'],
+			'@stylistic/jsx-max-props-per-line': [
+				'warn',
+				{ maximum: { single: 2, multi: 1 } }
+			]
+		}
+	},
   // Override default ignores of eslint-config-next.
   globalIgnores([
     // Default ignores of eslint-config-next:

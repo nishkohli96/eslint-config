@@ -79,10 +79,13 @@ View the full list of Typescript rules [here](https://github.com/nishkohli96/esl
 |-|-|
 |[jsx-child-element-spacing](https://eslint.style/rules/jsx-child-element-spacing)||
 |[jsx-closing-bracket-location](https://eslint.style/rules/jsx-closing-bracket-location)||
+|[jsx-curly-brace-presence](https://eslint.style/rules/jsx-curly-brace-presence)| `{ props: 'never', children: 'never' }` |
 |[jsx-curly-newline](https://eslint.style/rules/jsx-curly-newline)| `consistent` |
 |[jsx-curly-spacing](https://eslint.style/rules/jsx-curly-spacing)||
 |[jsx-equals-spacing](https://eslint.style/rules/jsx-equals-spacing)||
+|[jsx-first-prop-new-line](https://eslint.style/rules/jsx-first-prop-new-line)| `multiline-multiprop` |
 |[jsx-indent-props](https://eslint.style/rules/jsx-indent-props)| 2 |
+|[jsx-max-props-per-line](https://eslint.style/rules/jsx-max-props-per-line)| `{ maximum: { single: 2, multi: 1 } }` |
 |[jsx-one-expression-per-line](https://eslint.style/rules/jsx-one-expression-per-line)| `{ allow: 'literal' }` |
 |[jsx-pascal-case](https://eslint.style/rules/jsx-pascal-case)||
 |[jsx-quotes](https://eslint.style/rules/jsx-quotes)| `prefer-double` |
