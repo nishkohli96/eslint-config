@@ -12,7 +12,8 @@
     "js-10:lint": "pnpm --filter js-eslint-10 lint",
     "next-10:lint": "pnpm --filter next-eslint-10 lint",
     "vite-10:lint": "pnpm --filter vite-eslint-10 lint",
-    "oxlint": "pnpm --filter vite-oxlint lint"
+    "oxlint": "pnpm --filter vite-oxlint lint",
+    "oxlint:migrate": "pnpm --filter vite-oxlint lint:migrate"
   },
   "devDependencies": {
     "rimraf": "^6.1.3"
