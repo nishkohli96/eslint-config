@@ -26,13 +26,13 @@ pnpm add -D eslint@9
 Next, install `@nish1896/eslint-flat-config`.
 
 ```bash
-npm install @nish1896/eslint-flat-config  --save-dev
+npm install @nish1896/eslint-flat-config@2  --save-dev
 ```
 ```bash
-yarn add -D @nish1896/eslint-flat-config
+yarn add -D @nish1896/eslint-flat-config@2
 ```
 ```bash
-pnpm add -D @nish1896/eslint-flat-config
+pnpm add -D @nish1896/eslint-flat-config@2
 ```
 
 Paste the following scripts in your `package.json` file
