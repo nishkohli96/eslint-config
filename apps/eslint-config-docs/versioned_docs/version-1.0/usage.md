@@ -1,13 +1,15 @@
 ---
-sidebar_position: 2
-sidebar_label: Eslint 9
-description: Import and use this configuration with eslint version 9.
-title: Usage with eslint 9
+sidebar_position: 4
+sidebar_label: Usage
+description: How to set up @nish1896/eslint-flat-config for Node.js, React, Vite and Next.js apps with ESLint 9, modify rules and fix duplicate plugin errors.
+title: Usage
 ---
 
-:::note
-Use [@nish1896/eslint-flat-config](https://www.npmjs.com/package/@nish1896/eslint-flat-config) for eslint version ***9 and above***.
-:::
+# Usage
+
+This guide explains how to use the package with ESLint version 9, detailing specific configurations for each. It provides module imports tailored for [Node.js](https://nodejs.org/en), [React](https://react.dev/), [Vite](https://vite.dev/) or [Next.js](https://nextjs.org/) applications, ensuring compatibility and streamlined integration for diverse project environments.
+
+Example applications that utilize `eslint-flat-config` can be viewed [here](https://github.com/nishkohli96/eslint-config/tree/main/examples).
 
 If you have specified `"type": "module"` in the `package.json` of your application, create a `eslint.config.js` file, else use `eslint.config.mjs` file. 
 
@@ -15,7 +17,7 @@ If you have specified `"type": "module"` in the `package.json` of your applicati
 touch eslint.config.mjs
 ```
 
-### Node.js
+## Node.js
 
 The `js` import extends rules from the [typescript-eslint](https://www.npmjs.com/package/typescript-eslint) package. 
 
@@ -30,7 +32,7 @@ export default [
 ];
 ```
 
-### React & Vite
+## React & Vite
 
 Use both `js` and `jsx` rules from the package for React and Vite applications.
 
@@ -47,7 +49,7 @@ export default [
 ];
 ```
 
-### NextJS
+## NextJS
 
 A dedicated ESLint configuration for [Next.js](https://nextjs.org/) applications is now available since version **1.1.0** of the package. It integrates seamlessly with the `create-next-app` boilerplate, which sets up projects using Next.js **version 15**. This simplifies setup, ensuring compatibility and optimized linting rules tailored for Next.js applications.
 
@@ -74,7 +76,7 @@ const eslintConfig = [
 export default eslintConfig;
 ```
 
-### Duplicate Import Error
+## Duplicate Import Error
 
 For ESLint 9, the error _**"Cannot redefine plugin @typescript-eslint"**_ or anything similar occurs because the `@typescript-eslint` plugin is initialized twice: once from the `js` config of this package and then from your current configuration. To fix this:
 
@@ -83,3 +85,58 @@ For ESLint 9, the error _**"Cannot redefine plugin @typescript-eslint"**_ or any
 - Configure or turn off any rule in the `rules` key of eslint config.
 
 This approach ensures no duplication while retaining flexibility for rule customization.
+
+## Modify Rules
+
+To add a new rule, turn off or modify the existing list of rules, append the `rules` in your _eslint configuration file_.
+
+```js
+{
+  rules: {
+    "<new-rule>": "error",
+    "no-unused-vars": "off",
+    "id-length": ["warn", { min: 3, max: 20 }]
+  }
+}
+```
+
+To disable one or more rules throughout the file, add this at the top of your file.
+
+```
+/* eslint-disable  @typescript-eslint/no-unused-vars, @typescript-eslint/no-explicit-any */
+```
+
+To disable one or more rules in the next line,
+
+```
+// eslint-disable-next-line <rule1>, <rule2>
+```
+
+or
+
+```
+/* eslint-disable-next-line <rule1>, <rule2> */
+```
+
+:::warning
+The syntax below won't work, ESLint ignores `/** */` (JSDoc) comments
+
+```
+/** eslint-disable-next-line  @typescript-eslint/no-unused-vars */
+```
+
+:::
+
+To run linting on your codebase,
+
+```bash
+npm run lint
+```
+```bash
+yarn lint
+```
+```bash
+pnpm lint
+```
+
+For formatting non-js like `.css`, `.html` files you can use prettier alongside eslint. Prettier configuration, `.prettierignore` and usage of eslint with prettier in `pre-commit` hook can be referenced from my [react-node-ts-monorepo](https://github.com/nishkohli96/react-node-ts-monorepo/blob/main/package.json).

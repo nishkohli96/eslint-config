@@ -5,7 +5,7 @@ description: A brief introduction of @nish1896/eslint-config and what sets of ru
 title: Introduction
 ---
 
-# nish1896-eslint-config
+# Introduction
 
 **[@nish1896/eslint-config](https://www.npmjs.com/package/@nish1896/eslint-config)**
 

@@ -8,16 +8,14 @@ title: Installation
 # Installation
 
 :::note
-In case you are upgrading to eslint **v9 or above** , please check the [migration guide](./migration/eslint-8_to_9.md).
+In case you are upgrading to eslint **v9** , please check the [migration guide](./migration/eslint-8_to_9.md).
 :::
 
 You'll first need to install [ESLint](https://eslint.org/). If you project is a monorepo, consider creating a separate eslint-config for each package.
 
 Please do refer the official docs to [install eslint](https://eslint.org/docs/latest/use/getting-started) if needed.
 
-### Eslint 9 and above
-
-```babash
+```bash
 npm i eslint --save-dev
 ```
 ```bash
@@ -38,8 +36,6 @@ yarn add -D @nish1896/eslint-flat-config
 ```bash
 pnpm add -D @nish1896/eslint-flat-config
 ```
-
-### Setup
 
 Paste the following scripts in your `package.json` file
 
