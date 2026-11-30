@@ -1,7 +1,6 @@
 ---
 sidebar_position: 1
 sidebar_label: Introduction
-slug: /
 description: A brief introduction of @nish1896/eslint-config and what sets of rules does it use.
 title: Introduction
 ---

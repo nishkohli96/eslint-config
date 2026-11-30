@@ -22,15 +22,6 @@ const config: Config = {
     locales: ['en'],
   },
   plugins: [
-    /* Docs of the deprecated @nish1896/eslint-config package, not versioned */
-    [
-      '@docusaurus/plugin-content-docs',
-      {
-        id: 'eslint-config',
-        path: 'eslint-config',
-        routeBasePath: 'eslint-config',
-      },
-    ],
     [
       'vercel-analytics',
       {
@@ -87,6 +78,13 @@ const config: Config = {
               label: 'v2.0',
               path: 'v2.0',
             },
+            /* Deprecated @nish1896/eslint-config package */
+            legacy: {
+              label: 'Eslint v8',
+              path: 'legacy',
+              banner: 'none',
+              badge: false,
+            },
           },
         },
       },
@@ -109,9 +107,13 @@ const config: Config = {
       },
       items: [
         {
-          to: '/eslint-config',
-          label: 'eslint-config',
-          position: 'left',
+          type: 'html',
+          position: 'right',
+          value: `
+            <a href="https://www.npmjs.com/package/@nish1896/eslint-flat-config" target="_blank" rel="noreferrer noopener" style="display:flex">
+              <img alt="npm version of @nish1896/eslint-flat-config" src="https://img.shields.io/npm/v/%40nish1896%2Feslint-flat-config?logo=npm"/>
+            </a>
+          `,
         },
         {
           type: 'docsVersionDropdown',
