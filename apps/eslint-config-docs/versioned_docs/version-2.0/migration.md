@@ -1,10 +1,11 @@
 ---
-sidebar_position: 1
-sidebar_label: v1 to v2
+sidebar_position: 6
+sidebar_label: Migration
 description: Migration guide from v1 to v2 for @nish1896/eslint-flat-config.
+title: Migration
 ---
 
-# Migration from v1 to v2
+# Migration Guide
 
 Starting from **version 2**, this package has been modularized into the following independent components, enabling developers to apply rules specific to their framework and whether their project uses **TypeScript**:
 
@@ -13,6 +14,14 @@ Starting from **version 2**, this package has been modularized into the followin
 - `jsx`: Rules for [React](https://github.com/jsx-eslint/eslint-plugin-react/tree/master/docs/rules), [React Hooks](https://www.npmjs.com/package/eslint-plugin-react-hooks), [JSX A11y](https://github.com/jsx-eslint/eslint-plugin-jsx-a11y/tree/main?tab=readme-ov-file#supported-rules), and [stylistic JSX](https://eslint.style/packages/jsx)
 - `next`:  JSX rules designed for use alongside the `eslint-plugin-next` package 
 - `next-ts`: [Typescript-eslint](https://typescript-eslint.io/rules/) and [Stylistic-ts](https://eslint.style/packages/ts) rules tailored for [Next.js](https://nextjs.org/) apps.
+
+
+The core package, [@stylistic/eslint-plugin](https://www.npmjs.com/package/@stylistic/eslint-plugin) which this package relies on, has been further split into the following specialized packages:
+
+- [@stylistic/eslint-plugin-js](https://eslint.style/packages/js)
+- [@stylistic/eslint-plugin-ts](https://eslint.style/packages/ts)
+- [@stylistic/eslint-plugin-jsx](https://eslint.style/packages/jsx)
+- [@stylistic/eslint-plugin-plus](https://eslint.style/packages/plus)
 
 
 ## Node.js

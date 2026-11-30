@@ -7,17 +7,6 @@ title: Installation
 
 # Installation
 
-Depending on the ESLint version used in your project, you can choose:
-
-- [@nish1896/eslint-flat-config](https://www.npmjs.com/package/@nish1896/eslint-flat-config) for ESLint v9
-
-However, since ESLint v8 and below are now deprecated, upgrading to v9 is recommended for ongoing support and improvements.
-
-:::note
-
-In case you are upgrading to eslint **v9 or above** , please check the [migration guide](./migration/eslint-8_to_9.md).
-:::
-
 You'll first need to install [ESLint](https://eslint.org/). If you project is a monorepo, consider creating a separate eslint-config for each package.
 
 Please do refer the official docs to [install eslint](https://eslint.org/docs/latest/use/getting-started) if needed.
@@ -45,8 +34,6 @@ yarn add -D @nish1896/eslint-flat-config
 ```bash
 pnpm add -D @nish1896/eslint-flat-config
 ```
-
-### Setup
 
 Paste the following scripts in your `package.json` file
 
