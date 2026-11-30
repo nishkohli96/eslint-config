@@ -37,13 +37,13 @@ Use Node.js `^20.19.0`, `^22.13.0` or `>=24`. These are the versions ESLint 10 i
 
 ```bash
 # npm
-npm install eslint@latest @nish1896/eslint-flat-config@4 --save-dev
+npm install eslint@latest @nish1896/eslint-flat-config@latest-v4 --save-dev
 
 # yarn
-yarn add -D eslint@latest @nish1896/eslint-flat-config@4 @eslint/js@latest
+yarn add -D eslint@latest @nish1896/eslint-flat-config@latest-v4 @eslint/js@latest
 
 # pnpm
-pnpm add -D eslint@latest @nish1896/eslint-flat-config@4
+pnpm add -D eslint@latest @nish1896/eslint-flat-config@latest-v4
 ```
 
 `@eslint/js` is a peer dependency. npm and pnpm install it automatically, with Yarn 1 you need to add it yourself.
