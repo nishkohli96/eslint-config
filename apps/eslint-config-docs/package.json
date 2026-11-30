@@ -1,6 +1,6 @@
 {
   "name": "@nish1896/eslint-config-docs",
-  "version": "5.0.1",
+  "version": "6.0.0",
   "private": true,
   "scripts": {
     "docusaurus": "docusaurus",
