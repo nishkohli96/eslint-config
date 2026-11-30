@@ -5,6 +5,9 @@ description: How to set up @nish1896/eslint-flat-config for Node.js, React, Vite
 title: Usage
 ---
 
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
 # Usage
 
 This guide explains how to use the package with ESLint version 10. It provides module imports tailored for [Node.js](https://nodejs.org/en), [React](https://react.dev/), [Vite](https://vite.dev/) or [Next.js](https://nextjs.org/) applications, ensuring compatibility and streamlined integration for diverse project environments.
@@ -66,7 +69,7 @@ export default [
 Use both `js` and `jsx` rules from the package for React and Vite applications.
 
 :::note
-The latest `create-vite` templates use [Oxlint](https://oxc.rs/docs/guide/usage/linter) by default, which does not read `eslint.config.mjs`. Choose the **ESLint** option when scaffolding, or install `eslint` in the project, to use this package.
+The latest `create-vite` templates use [Oxlint](https://oxc.rs/docs/guide/usage/linter) by default, which does not read `eslint.config.mjs`. Choose the **ESLint** option when scaffolding, or see [using this config with Oxlint](#oxlint).
 :::
 
 ```js title="eslint.config.mjs"
@@ -162,6 +165,64 @@ For ESLint 10, the error _**"Cannot redefine plugin @typescript-eslint"**_ or an
 - Configure or turn off any rule in the `rules` key of eslint config.
 
 This approach ensures no duplication while retaining flexibility for rule customization.
+
+## Oxlint
+
+[Oxlint](https://oxc.rs/docs/guide/usage/linter) cannot load an ESLint config directly, but you can generate its config from this package using [`@oxlint/migrate`](https://github.com/oxc-project/oxlint-migrate). Stylistic rules then run through Oxlint's [JS plugins](https://oxc.rs/docs/guide/usage/linter/js-plugins.html), which are currently in **alpha**.
+
+Install the dependencies. `@stylistic/eslint-plugin` needs to be a direct dependency so that Oxlint can load it, and `oxlint-tsgolint` is required only for type-aware TypeScript rules.
+
+<Tabs groupId="package-manager">
+  <TabItem value="npm" label="npm">
+    ```bash
+    npm i -D oxlint oxlint-tsgolint @stylistic/eslint-plugin @nish1896/eslint-flat-config
+    ```
+  </TabItem>
+  <TabItem value="pnpm" label="pnpm">
+    ```bash
+    pnpm add -D oxlint oxlint-tsgolint @stylistic/eslint-plugin @nish1896/eslint-flat-config
+    ```
+  </TabItem>
+  <TabItem value="yarn" label="yarn">
+    ```bash
+    yarn add -D oxlint oxlint-tsgolint @stylistic/eslint-plugin @nish1896/eslint-flat-config
+    ```
+  </TabItem>
+</Tabs>
+
+Create an `eslint.config.mjs` file with the modules your app needs. For a React app with TypeScript:
+
+```js title="eslint.config.mjs"
+import jsConfig from '@nish1896/eslint-flat-config/js';
+import tsConfig from '@nish1896/eslint-flat-config/ts';
+import jsxConfig from '@nish1896/eslint-flat-config/jsx';
+
+export default [
+  ...jsConfig,
+  ...tsConfig,
+  ...jsxConfig
+];
+```
+
+Generate `.oxlintrc.json` and run the linter. Drop `--type-aware` for a JavaScript project, and `--merge` keeps the rules of an existing `.oxlintrc.json`.
+
+```bash
+npx @oxlint/migrate eslint.config.mjs --type-aware --merge
+```
+```bash
+npx oxlint
+```
+```bash
+npx oxlint --fix
+```
+
+Run the migration command again after upgrading this package. Delete `.oxlintrc.json` first if any rules were removed.
+
+:::note
+Not every rule can be migrated. Rules that are experimental or unsupported in Oxlint are skipped, add `--details` to the command to list them. The `react` settings are not migrated either.
+:::
+
+A working example is available in [examples/oxlint/vite](https://github.com/nishkohli96/eslint-config/tree/main/examples/oxlint/vite).
 
 ## Modify Rules
 
