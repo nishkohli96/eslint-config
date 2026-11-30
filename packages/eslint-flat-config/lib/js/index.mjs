@@ -24,7 +24,6 @@ const jsConfig = [
       '@stylistic': stylistic
     },
     rules: {
-      '@stylistic/array-bracket-spacing': 'warn',
       '@stylistic/arrow-parens': ['warn', 'as-needed'],
       '@stylistic/arrow-spacing': 'warn',
       '@stylistic/block-spacing': 'warn',
@@ -33,9 +32,7 @@ const jsConfig = [
       '@stylistic/curly-newline': ['warn', { consistent: true }],
       '@stylistic/dot-location': ['warn', 'property'],
       '@stylistic/eol-last': 'warn',
-      '@stylistic/function-call-argument-newline': ['warn', 'consistent'],
       '@stylistic/function-call-spacing': 'warn',
-      '@stylistic/function-paren-newline': ['warn', 'consistent'],
       '@stylistic/indent': [
         'warn',
         2,
@@ -78,8 +75,6 @@ const jsConfig = [
       '@stylistic/no-trailing-spaces': 'warn',
       '@stylistic/no-whitespace-before-property': 'warn',
       '@stylistic/nonblock-statement-body-position': 'warn',
-      '@stylistic/object-curly-newline': ['warn', { consistent: true }],
-      '@stylistic/object-curly-spacing': ['warn', 'always'],
       '@stylistic/operator-linebreak': ['warn', 'before'],
       '@stylistic/quotes': ['warn', 'single'],
       '@stylistic/rest-spread-spacing': 'warn',
