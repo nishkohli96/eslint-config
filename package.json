@@ -11,7 +11,8 @@
     "docs:build": "pnpm --filter @nish1896/eslint-config-docs build",
     "js-10:lint": "pnpm --filter js-eslint-10 lint",
     "next-10:lint": "pnpm --filter next-eslint-10 lint",
-    "vite-10:lint": "pnpm --filter vite-eslint-10 lint"
+    "vite-10:lint": "pnpm --filter vite-eslint-10 lint",
+    "oxlint": "pnpm --filter vite-oxlint lint"
   },
   "devDependencies": {
     "rimraf": "^6.1.3"
