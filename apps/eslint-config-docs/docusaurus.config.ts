@@ -56,7 +56,11 @@ const config: Config = {
           lastVersion: 'current',
           versions: {
             current: {
+              label: 'v6',
+            },
+            '5.0': {
               label: 'v5',
+              path: 'v5',
             },
             '4.0': {
               label: 'v4',
