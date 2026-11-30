@@ -1,7 +1,7 @@
 ---
 sidebar_position: 2
 sidebar_label: Eslint
-description: Tabular list of Eslint js and jsx rules used in @nish1896/eslint-config and @nish1896/eslint-flat-config packages.
+description: Tabular list of Eslint js and jsx rules used in the @nish1896/eslint-flat-config package.
 title: Eslint Rules
 ---
 

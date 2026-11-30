@@ -11,7 +11,7 @@ title: Stylistic Rules
 
 ## **JS Rules**
 
-These rules are included in the `@nish1896/eslint-flat-config/js` and `@nish1896/eslint-config/js` import.
+These rules are included in the `@nish1896/eslint-flat-config/js` import.
 
 |Rule Name| Configuration 🔧|
 |-|-|
@@ -54,7 +54,7 @@ These rules are included in the `@nish1896/eslint-flat-config/js` and `@nish1896
 
 ## **JSX Rules**
 
-These rules are included in the `@nish1896/eslint-flat-config/jsx` and `@nish1896/eslint-config/react` import.
+These rules are included in the `@nish1896/eslint-flat-config/jsx` import.
 
 |Rule Name|🔧|
 |-|-|

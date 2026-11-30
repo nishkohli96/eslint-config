@@ -9,8 +9,6 @@ title: Installation
 
 :::note
 In case you are upgrading to eslint **v9 or above** , please check the [migration guide](./migration/eslint-8_to_9.md).
-
-If you are using eslint v8 and are migrating from `v1.0.x`, please check [this guide](./migration/v1_to_v2.md).
 :::
 
 You'll first need to install [ESLint](https://eslint.org/). If you project is a monorepo, consider creating a separate eslint-config for each package.
@@ -39,32 +37,6 @@ yarn add -D @nish1896/eslint-flat-config
 ```
 ```bash
 pnpm add -D @nish1896/eslint-flat-config
-```
-
-### Eslint 8
-
-We will be installing **v8.57.1** which was the last major version prior to the release of version 9.
-
-```bash
-npm i eslint@8.57.1` --save-dev
-```
-```bash
-yarn add -D eslint@8.57.1`
-```
-```bash
-pnpm add -D eslint@8.57.1`
-```
-
-Next, install `@nish1896/eslint-config`.
-
-```bash
-npm install @nish1896/eslint-config  --save-dev
-```
-```bash
-yarn add -D @nish1896/eslint-config
-```
-```bash
-pnpm add -D @nish1896/eslint-config
 ```
 
 ### Setup
@@ -106,7 +78,7 @@ This config extends the following plugins -
 - [typescript-eslint](https://www.npmjs.com/package/typescript-eslint) - 8.10.0
 
 :::note
-As of March 15, 2025, the latest version of [@stylistic/eslint-plugin](https://www.npmjs.com/package/@stylistic/eslint-plugin) is `4.2.0`. Upgrading to this version would introduce breaking changes for both configuration packages.
+As of March 15, 2025, the latest version of [@stylistic/eslint-plugin](https://www.npmjs.com/package/@stylistic/eslint-plugin) is `4.2.0`. Upgrading to this version would introduce breaking changes for this package.
 
-This migration will be implemented in the next major version update for both packages.
+This migration will be implemented in the next major version update for this package.
 :::

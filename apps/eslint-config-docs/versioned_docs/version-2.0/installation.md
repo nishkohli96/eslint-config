@@ -9,7 +9,6 @@ title: Installation
 
 Depending on the ESLint version used in your project, you can choose:
 
-- [@nish1896/eslint-config](https://www.npmjs.com/package/@nish1896/eslint-config) for ESLint v8
 - [@nish1896/eslint-flat-config](https://www.npmjs.com/package/@nish1896/eslint-flat-config) for ESLint v9
 
 However, since ESLint v8 and below are now deprecated, upgrading to v9 is recommended for ongoing support and improvements.
@@ -17,8 +16,6 @@ However, since ESLint v8 and below are now deprecated, upgrading to v9 is recomm
 :::note
 
 In case you are upgrading to eslint **v9 or above** , please check the [migration guide](./migration/eslint-8_to_9.md).
-
-If you are using eslint v8 and are migrating from `v2`, please check [this guide](./migration/eslint-config/v2_to_v3.md).
 :::
 
 You'll first need to install [ESLint](https://eslint.org/). If you project is a monorepo, consider creating a separate eslint-config for each package.
@@ -47,32 +44,6 @@ yarn add -D @nish1896/eslint-flat-config
 ```
 ```bash
 pnpm add -D @nish1896/eslint-flat-config
-```
-
-### Eslint 8
-
-We will be installing **v8.57.1** which was the last major version prior to the release of version 9.
-
-```bash
-npm i eslint@8.57.1 --save-dev
-```
-```bash
-yarn add -D eslint@8.57.1
-```
-```bash
-pnpm add -D eslint@8.57.1
-```
-
-Next, install `@nish1896/eslint-config`.
-
-```bash
-npm install @nish1896/eslint-config  --save-dev
-```
-```bash
-yarn add -D @nish1896/eslint-config
-```
-```bash
-pnpm add -D @nish1896/eslint-config
 ```
 
 ### Setup
