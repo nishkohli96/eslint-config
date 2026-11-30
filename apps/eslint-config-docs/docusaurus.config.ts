@@ -22,6 +22,15 @@ const config: Config = {
     locales: ['en'],
   },
   plugins: [
+    /* Docs of the deprecated @nish1896/eslint-config package, not versioned */
+    [
+      '@docusaurus/plugin-content-docs',
+      {
+        id: 'eslint-config',
+        path: 'eslint-config',
+        routeBasePath: 'eslint-config',
+      },
+    ],
     [
       'vercel-analytics',
       {
@@ -99,6 +108,11 @@ const config: Config = {
         src: 'img/logo.svg',
       },
       items: [
+        {
+          to: '/eslint-config',
+          label: 'eslint-config',
+          position: 'left',
+        },
         {
           type: 'docsVersionDropdown',
           position: 'right',
