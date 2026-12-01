@@ -1,7 +1,7 @@
 ---
 sidebar_position: 1
 sidebar_label: eslint 8 to 9
-description: Migration guide from v3 to v2 for this eslint-config.
+description: Migration guide from eslint v8 to eslint v9.
 ---
 
 # Migrate to eslint v9
@@ -29,7 +29,7 @@ Install `@nish1896/eslint-flat-config`.
 npm i --save-dev @nish1896/eslint-flat-config@1
 ```
 ```bash
-yarn add -D @nish1896/eslint-flat-config@1
+yarn add -D @nish1896/eslint-flat-config@1 @eslint/js@9
 ```
 ```bash
 pnpm add -D @nish1896/eslint-flat-config@1

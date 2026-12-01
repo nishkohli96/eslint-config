@@ -15,4 +15,4 @@ After upgrading the config package, regenerate `.oxlintrc.json`:
 pnpm lint:migrate
 ```
 
-`--merge` keeps existing entries, so delete `.oxlintrc.json` first if rules were removed from the package. Some rules are not migrated (experimental or unsupported in Oxlint); add `--details` to the command to list them.
+`--merge` does not update existing entries, so first delete the `overrides` key from `.oxlintrc.json`. Keep the rest of the file for your own rules. Some rules are not migrated (experimental or unsupported in Oxlint); add `--details` to the command to list them.

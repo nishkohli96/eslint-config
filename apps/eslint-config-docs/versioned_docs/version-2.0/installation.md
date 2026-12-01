@@ -29,7 +29,7 @@ Next, install `@nish1896/eslint-flat-config`.
 npm install @nish1896/eslint-flat-config@2  --save-dev
 ```
 ```bash
-yarn add -D @nish1896/eslint-flat-config@2
+yarn add -D @nish1896/eslint-flat-config@2 @eslint/js@9
 ```
 ```bash
 pnpm add -D @nish1896/eslint-flat-config@2

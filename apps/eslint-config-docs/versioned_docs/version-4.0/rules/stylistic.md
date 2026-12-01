@@ -54,7 +54,7 @@ All rule names start with `@stylistic/` prefix.
 |[template-curly-spacing](https://eslint.style/rules/template-curly-spacing)||
 |[wrap-regex](https://eslint.style/rules/wrap-regex)||
 
-View the full list of JavaScript rules [here](https://github.com/nishkohli96/eslint-config/blob/main/packages/eslint-flat-config/lib/js/index.mjs)
+View the full list of JavaScript rules [here](https://github.com/nishkohli96/eslint-config/blob/v5.0.1/packages/eslint-flat-config/lib/js/index.mjs)
 
 ## **TS Rules**
 
@@ -65,7 +65,7 @@ View the full list of JavaScript rules [here](https://github.com/nishkohli96/esl
 |[type-generic-spacing](https://eslint.style/rules/type-generic-spacing)||
 |[type-named-tuple-spacing](https://eslint.style/rules/type-named-tuple-spacing)||
 
-View the full list of Typescript rules [here](https://github.com/nishkohli96/eslint-config/blob/main/packages/eslint-flat-config/lib/ts/index.mjs)
+View the full list of Typescript rules [here](https://github.com/nishkohli96/eslint-config/blob/v5.0.1/packages/eslint-flat-config/lib/ts/index.mjs)
 
 ## **JSX Rules**
 
@@ -83,4 +83,4 @@ View the full list of Typescript rules [here](https://github.com/nishkohli96/esl
 |[jsx-self-closing-comp](https://eslint.style/rules/jsx-self-closing-comp)||
 |[jsx-wrap-multilines](https://eslint.style/rules/jsx-wrap-multilines)| `parens-new-line` |
 
-View the full list of JSX rules [here](https://github.com/nishkohli96/eslint-config/blob/main/packages/eslint-flat-config/lib/jsx/index.mjs)
+View the full list of JSX rules [here](https://github.com/nishkohli96/eslint-config/blob/v5.0.1/packages/eslint-flat-config/lib/jsx/index.mjs)

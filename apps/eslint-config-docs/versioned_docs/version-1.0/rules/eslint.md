@@ -13,7 +13,7 @@ title: Eslint Rules
 |-|-|
 |[array-callback-return](https://eslint.org/docs/latest/rules/array-callback-return)||
 |[curly](https://eslint.org/docs/latest/rules/curly)||
-|[func-names](https://eslint.org/docs/latest/rules/)| as-needed |
+|[func-names](https://eslint.org/docs/latest/rules/func-names)| as-needed |
 |[no-debugger](https://eslint.org/docs/latest/rules/no-debugger)||
 |[no-inline-comments](https://eslint.org/docs/latest/rules/no-inline-comments)||
 |[no-plusplus](https://eslint.org/docs/latest/rules/no-plusplus)||

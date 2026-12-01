@@ -50,7 +50,7 @@ All rule names start with `@stylistic/js` prefix.
 |[spaced-comment](https://eslint.style/rules/js/spaced-comment)||
 |[switch-colon-spacing](https://eslint.style/rules/js/switch-colon-spacing)||
 |[template-curly-spacing](https://eslint.style/rules/js/template-curly-spacing)||
-|[wrap-regex](https://eslint.style/rules/jsx/wrap-regex)||
+|[wrap-regex](https://eslint.style/rules/wrap-regex)||
 
 
 ## **TS Rules**

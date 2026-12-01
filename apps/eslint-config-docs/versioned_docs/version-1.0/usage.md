@@ -95,6 +95,7 @@ To add a new rule, turn off or modify the existing list of rules, append the `ru
   rules: {
     "<new-rule>": "error",
     "no-unused-vars": "off",
+    "@typescript-eslint/no-unused-vars": "off", // for TypeScript files
     "id-length": ["warn", { min: 3, max: 20 }]
   }
 }

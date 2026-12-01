@@ -13,5 +13,5 @@ Extending `"plugin:@typescript-eslint"` enables most of the
 | Rule Name | Status |
 |-|-|
 |[@typescript-eslint/no-explicit-any](https://typescript-eslint.io/rules/no-explicit-any/) | warn |
-|[no-unused-vars](https://github.com/typescript-eslint/typescript-eslint/blob/main/packages/eslint-plugin/docs/rules/ban-ts-comment.md) | warn |
+|[no-unused-vars](https://typescript-eslint.io/rules/no-unused-vars/) | warn |
 |[no-this-alias](https://github.com/typescript-eslint/typescript-eslint/blob/main/packages/eslint-plugin/docs/rules/no-this-alias.mdx) | off |

@@ -204,7 +204,7 @@ export default [
 ];
 ```
 
-Generate `.oxlintrc.json` and run the linter. Drop `--type-aware` for a JavaScript project, and `--merge` keeps the rules of an existing `.oxlintrc.json`.
+Generate `.oxlintrc.json` and run the linter. Drop `--type-aware` for a JavaScript project, and `--merge` keeps the rules of an existing `.oxlintrc.json`. It does not update entries that are already there.
 
 ```bash
 npx @oxlint/migrate eslint.config.mjs --type-aware --merge
@@ -216,7 +216,7 @@ npx oxlint
 npx oxlint --fix
 ```
 
-Run the migration command again after upgrading this package. Delete `.oxlintrc.json` first if any rules were removed.
+After upgrading this package, delete the `overrides` key (or the whole `.oxlintrc.json` file if you have no rules of your own) and run the migration command again.
 
 :::note
 Not every rule can be migrated. Rules that are experimental or unsupported in Oxlint are skipped, add `--details` to the command to list them. The `react` settings are not migrated either.
@@ -233,6 +233,7 @@ To add a new rule, turn off or modify the existing list of rules, append the `ru
   rules: {
     "<new-rule>": "error",
     "no-unused-vars": "off",
+    "@typescript-eslint/no-unused-vars": "off", // for TypeScript files
     "id-length": ["warn", { min: 3, max: 20 }]
   }
 }
