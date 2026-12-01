@@ -3,7 +3,7 @@ name: Publish eslint-flat-config
 on:
   push:
     tags:
-      - 'v*'
+      - 'v6.*'
 
 permissions:
   id-token: write
@@ -19,5 +19,5 @@ jobs:
           node-version: '24.14.0'
           registry-url: 'https://registry.npmjs.org'
       - run: sh scripts/pack.sh
-      - run: npm publish
+      - run: npm publish --tag latest
         working-directory: packages/eslint-flat-config
