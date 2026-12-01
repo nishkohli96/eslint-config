@@ -1,12 +1,15 @@
 {
   "name": "@nish1896/eslint-flat-config",
-  "version": "4.0.1",
+  "version": "4.0.2",
   "description": "Linting rules configured for ESLint v10 and above to catch potential errors and ensure consistent code formatting.",
   "author": "Nishant Kohli",
   "engines": {
     "node": "^20.19.0 || ^22.13.0 || >=24"
   },
   "type": "module",
+  "files": [
+    "lib"
+  ],
   "main": "./lib/js/index.mjs",
   "types": "./lib/js/index.d.ts",
   "exports": {
