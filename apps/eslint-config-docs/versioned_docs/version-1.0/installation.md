@@ -8,7 +8,7 @@ title: Installation
 # Installation
 
 :::note
-In case you are upgrading to eslint **v9** , please check the [migration guide](./migration/eslint-8_to_9.md).
+In case you are upgrading to eslint **v9** , please check the [migration guide](./migration.md).
 :::
 
 You'll first need to install [ESLint](https://eslint.org/). If you project is a monorepo, consider creating a separate eslint-config for each package.

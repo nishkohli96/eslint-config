@@ -12,7 +12,7 @@ description: Migration guide from v2 to v3 for @nish1896/eslint-config.
 
 To ensure compatibility, continued updates, and improved linting performance, it is strongly advised to upgrade your project to ESLint v9.
 
-For migration steps, refer to: [ESLint v9 Migration Guide](/v1/migration/eslint-8_to_9).
+For migration steps, refer to: [ESLint v9 Migration Guide](/v1/migration).
 
 
 ## What's Changed ?
