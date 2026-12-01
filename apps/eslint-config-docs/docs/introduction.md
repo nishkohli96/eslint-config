@@ -27,4 +27,6 @@ title: Introduction
 
 ✅ Compatible with ESLint `v10`.
 
+If you are using ESLint `v9` in your project, check out the [v3 docs](/v3/introduction). If you are using the deprecated ESLint `v8`, use [@nish1896/eslint-config](https://www.npmjs.com/package/@nish1896/eslint-config) instead, documented in the [legacy docs](/legacy/introduction).
+
 If you found this config useful, please don't forget to star the repository. It would make my day if you consider [buying me a coffee](https://www.buymeacoffee.com/nish1896)
