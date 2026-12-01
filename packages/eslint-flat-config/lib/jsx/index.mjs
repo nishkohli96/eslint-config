@@ -57,11 +57,20 @@ const jsxConfig = [
       }
     },
     rules: {
+      '@stylistic/jsx-child-element-spacing': 'warn',
       '@stylistic/jsx-closing-bracket-location': 'warn',
+      '@stylistic/jsx-curly-brace-presence': ['warn', {
+        props: 'never',
+        children: 'never'
+      }],
       '@stylistic/jsx-curly-newline': ['warn', 'consistent'],
       '@stylistic/jsx-curly-spacing': 'warn',
       '@stylistic/jsx-equals-spacing': 'warn',
+      '@stylistic/jsx-first-prop-new-line': ['warn', 'multiline-multiprop'],
       '@stylistic/jsx-indent-props': ['warn', 2],
+      '@stylistic/jsx-max-props-per-line': ['warn', {
+        maximum: { single: 2, multi: 1 }
+      }],
       '@stylistic/jsx-one-expression-per-line': [
         'warn',
         { allow: 'literal' }
@@ -69,6 +78,8 @@ const jsxConfig = [
       '@stylistic/jsx-pascal-case': 'warn',
       '@stylistic/jsx-quotes': ['warn', 'prefer-double'],
       '@stylistic/jsx-self-closing-comp': 'warn',
+      '@stylistic/jsx-shorthand-boolean': 'warn',
+      '@stylistic/jsx-shorthand-fragment': 'warn',
       '@stylistic/jsx-wrap-multilines': [
         'warn',
         {

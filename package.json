@@ -1,6 +1,6 @@
 {
   "name": "@nish1896/eslint-config-root",
-  "version": "5.0.1",
+  "version": "6.0.0",
   "description": "eslint and stylistic rules to help you focus more on the code logic, while they take care of the code formatting",
   "author": "Nishant Kohli",
   "private": true,
@@ -11,7 +11,9 @@
     "docs:build": "pnpm --filter @nish1896/eslint-config-docs build",
     "js-10:lint": "pnpm --filter js-eslint-10 lint",
     "next-10:lint": "pnpm --filter next-eslint-10 lint",
-    "vite-10:lint": "pnpm --filter vite-eslint-10 lint"
+    "vite-10:lint": "pnpm --filter vite-eslint-10 lint",
+    "oxlint": "pnpm --filter vite-oxlint lint",
+    "oxlint:migrate": "pnpm --filter vite-oxlint lint:migrate"
   },
   "devDependencies": {
     "rimraf": "^6.1.3"

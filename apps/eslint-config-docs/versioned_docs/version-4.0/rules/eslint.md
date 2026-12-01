@@ -1,7 +1,7 @@
 ---
 sidebar_position: 2
 sidebar_label: Eslint
-description: Tabular list of Eslint js and jsx rules used in @nish1896/eslint-config and @nish1896/eslint-flat-config packages.
+description: Tabular list of Eslint js and jsx rules used in the @nish1896/eslint-flat-config package.
 title: Eslint Rules
 ---
 
@@ -17,7 +17,7 @@ Includes the recommended and suggested rules from [eslint ruleset](https://eslin
 |[default-case](https://eslint.org/docs/latest/rules/default-case)|||
 |[default-case-last](https://eslint.org/docs/latest/rules/default-case-last)|||
 |[eqeqeq](https://eslint.org/docs/latest/rules/eqeqeq)||✅|
-|[func-names](https://eslint.org/docs/latest/rules/)| `as-needed` ||
+|[func-names](https://eslint.org/docs/latest/rules/func-names)| `as-needed` ||
 |[logical-assignment-operators](https://eslint.org/docs/latest/rules/logical-assignment-operators)| `always` ||
 |[max-params](https://eslint.org/docs/latest/rules/max-params)| 5 ||
 |[no-continue](https://eslint.org/docs/latest/rules/no-continue)|||

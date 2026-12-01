@@ -24,18 +24,16 @@ const jsConfig = [
       '@stylistic': stylistic
     },
     rules: {
-      '@stylistic/array-bracket-spacing': 'warn',
       '@stylistic/arrow-parens': ['warn', 'as-needed'],
       '@stylistic/arrow-spacing': 'warn',
       '@stylistic/block-spacing': 'warn',
       '@stylistic/brace-style': 'warn',
       '@stylistic/comma-spacing': 'warn',
+      '@stylistic/computed-property-spacing': 'warn',
       '@stylistic/curly-newline': ['warn', { consistent: true }],
       '@stylistic/dot-location': ['warn', 'property'],
       '@stylistic/eol-last': 'warn',
-      '@stylistic/function-call-argument-newline': ['warn', 'consistent'],
       '@stylistic/function-call-spacing': 'warn',
-      '@stylistic/function-paren-newline': ['warn', 'consistent'],
       '@stylistic/indent': [
         'warn',
         2,
@@ -51,6 +49,7 @@ const jsConfig = [
       '@stylistic/indent-binary-ops': ['warn', 2],
       '@stylistic/key-spacing': 'warn',
       '@stylistic/linebreak-style': 'warn',
+      '@stylistic/list-style': 'warn',
       '@stylistic/max-len': [
         'warn',
         {
@@ -67,26 +66,39 @@ const jsConfig = [
       ],
       '@stylistic/max-statements-per-line': 'warn',
       '@stylistic/multiline-ternary': ['warn', 'always-multiline'],
+      '@stylistic/new-parens': ['warn', 'always'],
+      '@stylistic/newline-per-chained-call': ['warn', { ignoreChainWithDepth: 2 }],
       '@stylistic/no-extra-semi': 'warn',
       '@stylistic/no-floating-decimal': 'warn',
       '@stylistic/no-mixed-spaces-and-tabs': 'warn',
       '@stylistic/no-multi-spaces': 'warn',
       '@stylistic/no-multiple-empty-lines': 'warn',
+      '@stylistic/no-tabs': 'warn',
       '@stylistic/no-trailing-spaces': 'warn',
+      '@stylistic/no-whitespace-before-property': 'warn',
       '@stylistic/nonblock-statement-body-position': 'warn',
-      '@stylistic/object-curly-newline': ['warn', { consistent: true }],
-      '@stylistic/object-curly-spacing': ['warn', 'always'],
       '@stylistic/operator-linebreak': ['warn', 'before'],
+      '@stylistic/padded-blocks': ['warn', 'never'],
       '@stylistic/quotes': ['warn', 'single'],
       '@stylistic/rest-spread-spacing': 'warn',
       '@stylistic/semi': 'warn',
       '@stylistic/semi-spacing': 'warn',
+      '@stylistic/semi-style': 'warn',
       '@stylistic/space-before-blocks': [
         'warn',
         {
           functions: 'always',
           classes: 'always',
           keywords: 'always'
+        }
+      ],
+      '@stylistic/space-before-function-paren': [
+        'warn',
+        {
+          anonymous: 'always',
+          named: 'never',
+          asyncArrow: 'always',
+          catch: 'never'
         }
       ],
       '@stylistic/space-infix-ops': 'warn',
@@ -100,6 +112,8 @@ const jsConfig = [
       '@stylistic/spaced-comment': 'warn',
       '@stylistic/switch-colon-spacing': 'warn',
       '@stylistic/template-curly-spacing': 'warn',
+      '@stylistic/template-tag-spacing': 'warn',
+      '@stylistic/wrap-iife': ['warn', 'inside'],
       '@stylistic/wrap-regex': 'warn',
       'array-callback-return': 'warn',
       'block-scoped-var': 'error',

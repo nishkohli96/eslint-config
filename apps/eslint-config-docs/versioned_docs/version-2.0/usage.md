@@ -1,47 +1,169 @@
 ---
 sidebar_position: 4
 sidebar_label: Usage
-description: How to import and use this package in your eslint config file?
+description: How to set up @nish1896/eslint-flat-config for Node.js, React, Vite and Next.js apps with ESLint 9, modify rules and fix duplicate plugin errors.
 title: Usage
 ---
 
 # Usage
 
-<!-- In case you are migrating from v1.0.x, check the [Migration Guide](./migration/). -->
+This guide explains how to use the package with ESLint version 9, detailing specific configurations for each. It provides module imports tailored for [Node.js](https://nodejs.org/en), [React](https://react.dev/), [Vite](https://vite.dev/) or [Next.js](https://nextjs.org/) applications, ensuring compatibility and streamlined integration for diverse project environments.
 
-- If you are using eslint version ***8.57.1 or below***, use [@nish1896/eslint-config](https://www.npmjs.com/package/@nish1896/eslint-config). 
-- For eslint version ***9 and above***, use [@nish1896/eslint-flat-config](https://www.npmjs.com/package/@nish1896/eslint-flat-config).
+Starting from **version 2** of [@nish1896/eslint-flat-config](https://www.npmjs.com/package/@nish1896/eslint-flat-config) the package has been modularized into the following independent components, enabling developers to apply rules specific to their framework and whether their project uses **TypeScript**:
 
-:::info
-Both `@nish1896/eslint-flat-config` and `@nish1896/eslint-config` have the same set of rules. For node app, use only the `js` import of either package. For react/nextjs/vite apps, use both `js` and `jsx/react` imports
-:::
+- `js`: [Eslint](https://eslint.org/docs/latest/rules/) and [stylistic](https://eslint.style/packages/js) rules for javascript
+- `ts`: TypeScript-specific rules, including [stylistic](https://eslint.style/packages/ts) and [typescript-eslint](https://typescript-eslint.io/rules/)
+- `jsx`: Rules for [React](https://github.com/jsx-eslint/eslint-plugin-react/tree/master/docs/rules), [React Hooks](https://www.npmjs.com/package/eslint-plugin-react-hooks), [JSX A11y](https://github.com/jsx-eslint/eslint-plugin-jsx-a11y/tree/main?tab=readme-ov-file#supported-rules), and [stylistic JSX](https://eslint.style/packages/jsx)
+- `next`:  Includes additional JSX rules along with the ones from `eslint-plugin-next` package 
+- `next-ts`: [Typescript-eslint](https://typescript-eslint.io/rules/) and [Stylistic-ts](https://eslint.style/packages/ts) rules tailored for [Next.js](https://nextjs.org/) apps.
 
-If you are using eslint v9 or above, create `eslint.config.mjs` file in your root directory and paste the below code - 
+Example applications that utilize `eslint-flat-config` can be viewed [here](https://github.com/nishkohli96/eslint-config/tree/main/examples).
 
-```js
+If you have specified `"type": "module"` in the `package.json` of your application, create a `eslint.config.js` file, else use `eslint.config.mjs` file. 
+
+```bash
+touch eslint.config.mjs
+```
+
+## Node.js
+
+The `js` import extends rules from the [typescript-eslint](https://www.npmjs.com/package/typescript-eslint) package. 
+
+```js title="eslint.config.mjs"
 import jsConfig from '@nish1896/eslint-flat-config/js';
-import jsxConfig from '@nish1896/eslint-flat-config/jsx';
 
 export default [
   ...jsConfig,
-  ...jsxConfig,    /* for react/nextjs/vite apps */
   {
     rules: {}
   }
 ];
 ```
 
-For eslint `8.57.0` or below, create `.eslintrc.js` or `.eslintrc.json` file in your root directory and paste the below code - 
+<h4>With Typescript</h4>
 
-```js
-module.exports = {
-  extends: [
-    "@nish1896/eslint-config/js",
-    "@nish1896/eslint-config/react"   /* for react/nextjs/vite apps */
-  ],
-  rules: {}
-}
+```js title="eslint.config.mjs"
+import jsConfig from '@nish1896/eslint-flat-config/js';
+import tsConfig from '@nish1896/eslint-flat-config/ts';
+
+export default [
+  ...jsConfig,
+  ...tsConfig,
+  {
+    rules: {}
+  }
+];
 ```
+
+## React & Vite
+
+Use both `js` and `jsx` rules from the package for React and Vite applications.
+
+```js title="eslint.config.mjs"
+import jsConfig from '@nish1896/eslint-flat-config/js';
+import jsxConfig from '@nish1896/eslint-flat-config/jsx';
+
+export default [
+  ...jsConfig,
+  ...jsxConfig,
+  {
+    rules: {}
+  }
+];
+```
+
+<h4>With Typescript</h4>
+
+```js title="eslint.config.mjs"
+import jsConfig from '@nish1896/eslint-flat-config/js';
+import tsConfig from '@nish1896/eslint-flat-config/ts';
+import jsxConfig from '@nish1896/eslint-flat-config/jsx';
+
+export default [
+  ...jsConfig,
+  ...tsConfig,
+  ...jsxConfig,
+  {
+    rules: {}
+  }
+];
+```
+
+## Next.js
+
+A dedicated ESLint configuration for [Next.js](https://nextjs.org/) applications is now available from version **1.1.0** of the package. It integrates seamlessly with the `create-next-app` boilerplate, which sets up projects using Next.js **version 15**. This simplifies setup, ensuring compatibility and optimized linting rules tailored for Next.js applications.
+
+The `next` and `next-ts` modules in this package consolidates rules from both `jsx` and `typescript` configurations, extending the respective [stylistic](https://eslint.style/packages/default) plugin. It leverages the `typescript-eslint` and other React plugins provided by [eslint-config-next](https://www.npmjs.com/package/eslint-config-next), ensuring no need to duplicate plugin configurations for Next.js projects and to prevent the [redefine plugin error](#duplicate-import-error).
+
+```js title="eslint.config.mjs"
+import { dirname } from 'path';
+import { fileURLToPath } from 'url';
+import { FlatCompat } from '@eslint/eslintrc';
+import jsConfig from '@nish1896/eslint-flat-config/js';
+import nextConfig from '@nish1896/eslint-flat-config/next';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = dirname(__filename);
+
+const compat = new FlatCompat({
+  baseDirectory: __dirname,
+});
+
+const eslintConfig = [
+  ...jsConfig,
+  ...nextConfig,
+  ...compat.extends('next/core-web-vitals'),
+  {
+    rules: {
+    }
+  }
+];
+
+export default eslintConfig;
+```
+
+<h4>With Typescript</h4>
+
+```js title="eslint.config.mjs"
+import { dirname } from 'path';
+import { fileURLToPath } from 'url';
+import { FlatCompat } from '@eslint/eslintrc';
+import jsConfig from '@nish1896/eslint-flat-config/js';
+import nextConfig from '@nish1896/eslint-flat-config/next';
+import nextTsConfig from '@nish1896/eslint-flat-config/next-ts';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = dirname(__filename);
+
+const compat = new FlatCompat({
+  baseDirectory: __dirname,
+});
+
+const eslintConfig = [
+  ...jsConfig,
+  ...nextConfig,
+  ...nextTsConfig,
+  ...compat.extends('next/core-web-vitals', 'next/typescript'),
+  {
+    rules: {
+    }
+  }
+];
+
+export default eslintConfig;
+```
+
+## Duplicate Import Error
+
+For ESLint 9, the error _**"Cannot redefine plugin @typescript-eslint"**_ or anything similar occurs because the `@typescript-eslint` plugin is initialized twice: once from the `ts` config of this package and then from your current configuration. To fix this:
+
+- Remove `@typescript-eslint` from the plugins key in your ESLint config.
+- Let the `ts` module of **@nish1896/eslint-flat-config** manage the plugin initialization.
+- Configure or turn off any rule in the `rules` key of eslint config.
+
+This approach ensures no duplication while retaining flexibility for rule customization.
+
+## Modify Rules
 
 To add a new rule, turn off or modify the existing list of rules, append the `rules` in your _eslint configuration file_.
 
@@ -50,6 +172,7 @@ To add a new rule, turn off or modify the existing list of rules, append the `ru
   rules: {
     "<new-rule>": "error",
     "no-unused-vars": "off",
+    "@typescript-eslint/no-unused-vars": "off", // for TypeScript files
     "id-length": ["warn", { min: 3, max: 20 }]
   }
 }
@@ -64,14 +187,19 @@ To disable one or more rules throughout the file, add this at the top of your fi
 To disable one or more rules in the next line,
 
 ```
+// eslint-disable-next-line <rule1>, <rule2>
+```
+
+or
+
+```
 /* eslint-disable-next-line <rule1>, <rule2> */
 ```
 
 :::warning
-The syntax below won't work
+The syntax below won't work, ESLint ignores `/** */` (JSDoc) comments
 
 ```
-// eslint-disable-next-line <rule1>, <rule2>
 /** eslint-disable-next-line  @typescript-eslint/no-unused-vars */
 ```
 

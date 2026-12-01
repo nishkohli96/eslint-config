@@ -1,7 +1,7 @@
 ---
 sidebar_position: 4
 sidebar_label: JSX
-description: Tabular list of jsx and jsx-a11y rules used in @nish1896/eslint-config and @nish1896/eslint-flat-config packages.
+description: Tabular list of jsx and jsx-a11y rules used in the @nish1896/eslint-flat-config package.
 title: JSX and JSX-A11y Rules
 ---
 
